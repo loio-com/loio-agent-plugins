@@ -1,0 +1,20 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local settings and secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# Internal notes that are not published
+/internal/
+
+# ZIPs built by python3 scripts/build.py package
+/dist/

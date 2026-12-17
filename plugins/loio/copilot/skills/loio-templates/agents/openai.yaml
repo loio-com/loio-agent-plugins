@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loio: templates"
+  short_description: "Find a legal template in Loio and start a document from it"
+  default_prompt: "Find a residential lease template for California in Loio."

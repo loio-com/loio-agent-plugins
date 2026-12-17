@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "Loio": {
+      "url": "https://api.loio.com/mcp"
+    }
+  }
+}

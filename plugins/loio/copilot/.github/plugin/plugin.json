@@ -1,0 +1,14 @@
+{
+  "name": "loio",
+  "displayName": "Loio",
+  "description": "Draft, edit and eSign contracts with Loio, contract management software for small businesses. Skills that teach an agent the Loio connector's workflows: agreements, PDF fields, signature requests and legal templates.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Loio",
+    "url": "https://loio.com"
+  },
+  "homepage": "https://loio.com",
+  "repository": "https://github.com/loio-com/loio-agent-plugins",
+  "license": "MIT",
+  "skills": "./skills/"
+}

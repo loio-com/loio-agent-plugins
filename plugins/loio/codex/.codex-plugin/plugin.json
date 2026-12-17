@@ -1,0 +1,50 @@
+{
+  "name": "loio",
+  "description": "Draft, edit and eSign contracts with Loio, contract management software for small businesses. Skills that teach an agent the Loio connector's workflows: agreements, PDF fields, signature requests and legal templates.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Loio",
+    "url": "https://loio.com"
+  },
+  "homepage": "https://loio.com",
+  "repository": "https://github.com/loio-com/loio-agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "loio",
+    "contracts",
+    "contract-management",
+    "esignature",
+    "e-signature",
+    "esign",
+    "legal",
+    "documents",
+    "pdf",
+    "templates",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Loio",
+    "shortDescription": "Draft and eSign contracts",
+    "longDescription": "Draft, edit and eSign contracts with Loio, contract management software for small businesses. Skills that teach an agent the Loio connector's workflows: agreements, PDF fields, signature requests and legal templates.",
+    "developerName": "Loio",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://loio.com",
+    "supportURL": "https://help.loio.com/",
+    "privacyPolicyURL": "https://loio.com/legal/privacy-policy/",
+    "termsOfServiceURL": "https://loio.com/legal/terms-of-use/",
+    "defaultPrompt": [
+      "Draft a mutual NDA with Acme Inc. and send it for signature",
+      "Who still has to sign my contracts?",
+      "Add signature fields to the PDF I uploaded"
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

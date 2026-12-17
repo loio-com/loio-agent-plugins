@@ -1,0 +1,14 @@
+{
+  "name": "loio-agent-plugins",
+  "owner": {
+    "name": "Loio"
+  },
+  "plugins": [
+    {
+      "name": "loio",
+      "category": "productivity",
+      "description": "Draft, edit and eSign contracts with Loio, contract management software for small businesses. Skills that teach an agent the Loio connector's workflows: agreements, PDF fields, signature requests and legal templates.",
+      "source": "plugins/loio/cursor"
+    }
+  ]
+}

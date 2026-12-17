@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loio: send for signature"
+  short_description: "Check a document is ready and send it to its signers for e-signature"
+  default_prompt: "Send my consulting agreement in Loio to the client for signature."

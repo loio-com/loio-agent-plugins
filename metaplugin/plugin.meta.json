@@ -1,0 +1,57 @@
+{
+  "$comment": "Single source of truth for every generated manifest and marketplace file. Edit here, then run: python3 scripts/build.py generate. A null value is left out of the generated files.",
+  "name": "loio",
+  "displayName": "Loio",
+  "version": "0.1.0",
+  "description": "Draft, edit and eSign contracts with Loio, contract management software for small businesses. Skills that teach an agent the Loio connector's workflows: agreements, PDF fields, signature requests and legal templates.",
+  "shortDescription": "Draft and eSign contracts",
+  "author": {
+    "name": "Loio",
+    "url": "https://loio.com"
+  },
+  "homepage": "https://loio.com",
+  "repository": "loio-com/loio-agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "loio",
+    "contracts",
+    "contract-management",
+    "esignature",
+    "e-signature",
+    "esign",
+    "legal",
+    "documents",
+    "pdf",
+    "templates",
+    "mcp"
+  ],
+  "category": "productivity",
+  "skills": {
+    "userInvocable": false
+  },
+  "marketplace": {
+    "name": "loio-agent-plugins",
+    "displayName": "Loio Agent Plugins",
+    "description": "Loio skills and plugins for AI agents: draft, edit and eSign contracts."
+  },
+  "interface": {
+    "developerName": "Loio",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://loio.com",
+    "supportURL": "https://help.loio.com/",
+    "privacyPolicyURL": "https://loio.com/legal/privacy-policy/",
+    "termsOfServiceURL": "https://loio.com/legal/terms-of-use/",
+    "brandColor": null,
+    "logo": "assets/logo.png",
+    "composerIcon": "assets/logo.png",
+    "defaultPrompts": [
+      "Draft a mutual NDA with Acme Inc. and send it for signature",
+      "Who still has to sign my contracts?",
+      "Add signature fields to the PDF I uploaded"
+    ]
+  }
+}

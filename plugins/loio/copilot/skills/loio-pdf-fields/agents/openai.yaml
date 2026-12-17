@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loio: fields on a PDF"
+  short_description: "Place signature, date and text fields on a PDF and assign them to signers"
+  default_prompt: "Add signature and date fields for both parties to my lease PDF in Loio."

@@ -1,0 +1,11 @@
+{
+  "$comment": "How every plugin reaches the Loio MCP server. A plugin ships the server's URL and nothing about a client: the user's tool registers itself the first time they sign in (dynamic client registration), so a copy installed from a checkout, a Git marketplace or a release ZIP works with no setup. hosts = every host a plugin reaches: the MCP server, and the links an agent uploads to or downloads from. No client id and no secret goes here. See AGENTS.md.",
+  "serverName": "Loio",
+  "url": "https://api.loio.com/mcp",
+  "hosts": [
+    "api.loio.com"
+  ],
+  "authorizationUrl": "https://api.loio.com/oauth/authorize",
+  "tokenUrl": "https://api.loio.com/oauth/token",
+  "registrationUrl": "https://api.loio.com/oauth/register"
+}

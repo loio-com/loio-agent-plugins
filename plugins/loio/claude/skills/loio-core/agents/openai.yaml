@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loio"
+  short_description: "How Loio documents, signers and signature requests work, and which tool to use"
+  default_prompt: "What can you do for me in Loio?"

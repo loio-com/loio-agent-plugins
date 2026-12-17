@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loio: create a document"
+  short_description: "Draft a contract with fillable fields, or upload a PDF or Word file to Loio"
+  default_prompt: "Draft a mutual NDA between my company and Acme Inc. in Loio."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loio: edit a document"
+  short_description: "Change wording, parties, signers and fields in a Loio editor document"
+  default_prompt: "In my Loio consulting agreement, change the notice period to 60 days."
