@@ -330,6 +330,9 @@ def build_codex(plugin: dict, mcp: dict) -> dict[str, bytes]:
 
 def build_cursor(plugin: dict, mcp: dict) -> dict[str, bytes]:
     manifest = manifest_base(plugin)
+    # The marketplace turns a relative logo path into a raw.githubusercontent.com URL
+    # inside the plugin's folder, so the file ships with the plugin (docs read 2026-12-18).
+    manifest["logo"] = plugin["interface"].get("logo")
     manifest["skills"] = "./skills/"
     manifest["commands"] = "./commands/"
     manifest["rules"] = "./rules/"
@@ -338,6 +341,7 @@ def build_cursor(plugin: dict, mcp: dict) -> dict[str, bytes]:
     files.update(prefixed("skills", skill_files(plugin, "cursor")))
     files.update(prefixed("commands", source_files(ROOT / "commands")))
     files.update(render_rules("cursor"))
+    files.update(prefixed("assets", plugin_assets()))
     files["mcp.json"] = dump_json({"mcpServers": {mcp["serverName"]: {"url": mcp["url"]}}})
     return files
 

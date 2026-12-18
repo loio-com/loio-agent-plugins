@@ -23,6 +23,7 @@
     "templates",
     "mcp"
   ],
+  "logo": "assets/logo.png",
   "skills": "./skills/",
   "commands": "./commands/",
   "rules": "./rules/"
