@@ -12,7 +12,7 @@ Loio is added as a connector (an MCP server) in the client, and the user signs i
 |---|---|
 | Claude (web, desktop, mobile, Cowork) | Settings, then Connectors: find Loio and connect. |
 | ChatGPT and Codex | Loio in the client's plugin or app directory. |
-| Claude Code, Cursor, VS Code with Copilot, Copilot CLI, Antigravity, and Codex with this plugin installed from its repository | The Loio server this plugin adds to the client's MCP list: open the list and sign in. |
+| Claude Code, Cursor, VS Code with Copilot, Copilot CLI, Antigravity, OpenCode, and Codex with this plugin installed from its repository | The Loio server this plugin adds to the client's MCP list: open the list (`/mcps` in OpenCode) and sign in. |
 | Any other MCP client | Add the server URL `https://api.loio.com/mcp` to the client's MCP settings and sign in. |
 
 Where Loio is listed in the client's directory, point the user to that listing: it has full access. A plugin's own server entry, or a server URL added by hand, registers the client itself and may get fewer features. If a Loio tool you expect is missing, or a call is refused for this app, say so and name the listed connector as the way to full access. Do not look for a way around it.

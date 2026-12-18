@@ -1,0 +1,49 @@
+{
+  "id": "loio",
+  "server": {
+    "name": "Loio",
+    "url": "https://api.loio.com/mcp"
+  },
+  "skills": [
+    {
+      "id": "loio-core",
+      "description": "Loio basics: how documents, signers, fields and signature requests (envelopes) relate, which Loio skill fits a task, and the rules every Loio task follows. Read first whenever the user mentions Loio, e-signature, sending a contract to be signed, signing status or a signed copy."
+    },
+    {
+      "id": "loio-create-document",
+      "description": "Create a document in Loio: draft a contract, NDA, agreement, letter or form with a fillable field for every blank and signature, or upload a PDF or Word file. Use when the user asks to draft, write, create, prepare or upload a document."
+    },
+    {
+      "id": "loio-edit-document",
+      "description": "Edit a Loio editor document (type ldoc): change wording, terms, parties, amounts or dates; add or fix signers and fields; turn typed blanks into fields; read comments and suggestions. Use to change, fix or update a Loio document, or to adapt a copy for another party. For a PDF use loio-pdf-fields."
+    },
+    {
+      "id": "loio-pdf-fields",
+      "description": "Prepare a PDF in Loio for signing: add, move, reassign or remove signature, date, text and checkbox fields and the signers who fill them. Use when the user wants a PDF signed or its fields placed or fixed, or asks to change a PDF's text."
+    },
+    {
+      "id": "loio-send-for-signature",
+      "description": "Send a Loio document for eSignature: check it is ready, confirm the recipients with the user, and create the signature request (envelope). Use when the user asks to send, get signed, request a signature on or resend a document, contract or PDF, to one person or several."
+    },
+    {
+      "id": "loio-templates",
+      "description": "Find a legal template in Loio's library and start a document from it. Use when the user asks for a template, a standard or state-specific legal form (lease, bill of sale, power of attorney, NDA), or what templates Loio has."
+    },
+    {
+      "id": "loio-track-signatures",
+      "description": "Follow and manage Loio signature requests (envelopes): who signed, what is still out or waits for the user, reminders, revoking, declining, the signed copy and its audit trail, and correcting a contract already sent. Use for any question about signing status or a signed document."
+    }
+  ],
+  "commands": [
+    {
+      "name": "loio-setup",
+      "description": "Connect Loio and check that it works",
+      "file": "commands/setup.md"
+    },
+    {
+      "name": "loio-status",
+      "description": "Show what is out for signature in Loio and what waits for you",
+      "file": "commands/status.md"
+    }
+  ]
+}

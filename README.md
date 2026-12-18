@@ -4,7 +4,7 @@ Skills and plugins that teach AI agents to work with [Loio](https://loio.com), c
 
 The skills work on top of the Loio connector, a remote MCP server at `https://api.loio.com/mcp`. The connector gives an agent the tools. The skills give it the workflows: which tools to chain, what to check before an email goes out, and how documents and signature requests relate.
 
-The same skills ship as a plugin for Claude, ChatGPT and Codex, Cursor, GitHub Copilot and Antigravity.
+The same skills ship as a plugin for Claude, ChatGPT and Codex, Cursor, GitHub Copilot, Antigravity and OpenCode.
 
 ## Skills
 
@@ -55,9 +55,17 @@ agy plugin install ./plugins/loio/antigravity
 
 from a checkout of this repository.
 
+**OpenCode**
+
+```text
+opencode plugin add 'github:loio-com/loio-agent-plugins#main::path:plugins/loio/opencode'
+```
+
+then sign in: run `/mcps` in OpenCode and select `Loio`, or run `opencode mcp auth Loio`.
+
 **From a ZIP**
 
-Every [release](https://github.com/loio-com/loio-agent-plugins/releases) has one ZIP per client, named `loio-<client>-<version>.zip`, with the plugin's files at the ZIP's root. Download the one for your client and add it the way that client takes a plugin from a file or a folder: for example, upload it to your Claude organization's plugin library, or unzip it and pass the folder to `agy plugin install`.
+Every [release](https://github.com/loio-com/loio-agent-plugins/releases) has one ZIP per client, named `loio-<client>-<version>.zip`, with the plugin's files at the ZIP's root. Download the one for your client and add it the way that client takes a plugin from a file or a folder: for example, upload it to your Claude organization's plugin library, unzip it and pass the folder to `agy plugin install`, or unzip it into `~/.config/opencode/plugins/loio`.
 
 ## Connecting Loio
 
@@ -72,7 +80,7 @@ The skills need the Loio connector, signed in to your Loio account.
 
 Loio gives full access to its listings in a client's directory. A plugin installed from this repository or from a release ZIP, or a client that connects by the server URL, registers itself and may get fewer features.
 
-After connecting, run `/loio:setup` (Claude Code, Cursor) or ask "check my Loio connection".
+After connecting, run `/loio:setup` (Claude Code, Cursor) or `/loio-setup` (OpenCode), or ask "check my Loio connection".
 
 ## Using it
 
@@ -88,18 +96,21 @@ The agent asks before anything that emails other people: sending, reminding, rev
 
 ## What is in each plugin
 
-| | Claude | Codex | Cursor | Copilot | Antigravity |
-|---|---|---|---|---|---|
-| Skills (7) | yes | yes | yes | yes | yes |
-| Skills hidden from your slash menu | yes | no | no | yes | yes |
-| Commands (`setup`, `status`) | yes | no | yes | no | no |
-| Routing rule | no | no | yes | no | yes |
-| Loio MCP server definition | yes | yes | yes | yes | yes |
-| Network hosts declared in the manifest | yes | no | no | no | no |
+| | Claude | Codex | Cursor | Copilot | Antigravity | OpenCode |
+|---|---|---|---|---|---|---|
+| Skills (7) | yes | yes | yes | yes | yes | yes |
+| Skills hidden from your slash menu | yes | no | no | yes | yes | no |
+| Commands (`setup`, `status`) | yes | no | yes | no | no | yes |
+| Routing rule | no | no | yes | no | yes | no |
+| Loio MCP server definition | yes | yes | yes | yes | yes | yes |
+| Network hosts declared in the manifest | yes | no | no | no | no | no |
+| Runs a script of its own | no | no | no | no | no | yes |
 
 The skills are for the agent, which loads them when a task calls for one. Where a client has a setting for it, they are kept out of your slash menu; the commands are what you run yourself.
 
-The plugins run no code of their own and reach one host, `api.loio.com`: the Loio server, and the files an agent uploads to it or downloads from it.
+The plugins run no code of their own, with one exception: OpenCode takes a plugin's parts from a script, not from a manifest, so that plugin has one, `index.js`, which registers the Loio server, the skills and the commands and does nothing else. In OpenCode the commands are `/loio-setup` and `/loio-status`.
+
+Every plugin reaches one host, `api.loio.com`: the Loio server, and the files an agent uploads to it or downloads from it.
 
 ## Contributing
 

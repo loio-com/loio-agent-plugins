@@ -10,7 +10,7 @@ Skills that teach an AI agent to work with [Loio](https://loio.com), contract ma
 
 The Loio connector, a remote MCP server at `https://api.loio.com/mcp`, signed in to your Loio account. The connector provides the tools; this plugin provides the workflows. The plugin adds the server to your client: sign in when the client asks, or from its MCP list. Where Loio is listed in your client's directory, install or connect it there: that listing has full access. A copy installed from the repository registers itself and may get fewer features.
 
-The plugin runs no code of its own and reaches one host, `api.loio.com`: the Loio server, and the files an agent uploads to it or downloads from it.
+{{CODE}} It reaches one host, `api.loio.com`: the Loio server, and the files an agent uploads to it or downloads from it.
 
 ## Skills
 

@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: Check sources and generated files
         run: python3 scripts/build.py validate
+      - name: Check that the OpenCode plugin's script parses
+        run: node --check plugins/loio/opencode/index.js

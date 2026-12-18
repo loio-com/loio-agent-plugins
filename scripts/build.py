@@ -9,7 +9,8 @@
 
 Sources are metaplugin/, skills/, commands/, rules/ and assets/. Everything under
 plugins/ and the four marketplace files is generated: change the sources and run
-generate. Standard library only.
+generate. Standard library only. The one script a plugin ships, OpenCode's, is a
+source too (metaplugin/opencode/index.js) and is copied as it is.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-PROVIDERS = ("claude", "codex", "cursor", "copilot", "antigravity")
+PROVIDERS = ("claude", "codex", "cursor", "copilot", "antigravity", "opencode")
 IGNORED_FILES = {".DS_Store", "Thumbs.db"}
 MARKETPLACE_FILES = (
     ".claude-plugin/marketplace.json",
@@ -52,12 +53,20 @@ LISTING_PROMPT_MAX = 128  # each starter prompt there
 SKILL_BODY_MAX = 4500
 SKILL_DESCRIPTION_MAX = 400
 # The frontmatter line that hides a skill from the user's menu while the agent can still
-# load it by itself. Each client has its own key; Codex and Cursor document none.
+# load it by itself. Each client has its own key; Codex, Cursor and OpenCode document none.
 HIDE_SKILL_FROM_USERS = {
     "claude": "user-invocable: false",
     "copilot": "user-invocable: false",
     "antigravity": "disable-slash-command: true",
 }
+# OpenCode reads no manifest: its plugin is a package whose script registers the parts.
+OPENCODE_SCRIPT = "metaplugin/opencode/index.js"
+# What a plugin folder's README says about code it runs. Only OpenCode's plugin runs any.
+RUNS_NO_CODE = "The plugin runs no code of its own."
+RUNS_ONE_SCRIPT = (
+    "The plugin runs one script, `index.js`: when OpenCode loads it, it registers the Loio server, "
+    "the skills and the commands, and does nothing else."
+)
 # Keys that say who may start a skill. The generator writes them; a source SKILL.md must not.
 INVOCATION_KEYS = ("user-invocable", "disable-slash-command", "disable-model-invocation")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
@@ -209,7 +218,7 @@ def plugin_assets() -> dict[str, bytes]:
     return {p: d for p, d in source_files(ROOT / "assets").items() if not p.lower().endswith(".md")}
 
 
-def install_lines(plugin: dict, provider: str) -> str:
+def install_lines(plugin: dict, mcp: dict, provider: str) -> str:
     """The install section of a provider folder's README."""
     name = plugin["name"]
     market = plugin["marketplace"]["name"]
@@ -222,13 +231,21 @@ def install_lines(plugin: dict, provider: str) -> str:
         return f"```text\ncopilot plugin marketplace add {repo}\ncopilot plugin install {name}@{market}\n```"
     if provider == "cursor":
         return f"Import `https://github.com/{repo}` as a plugin marketplace in Cursor, then install `{name}`."
+    if provider == "opencode":
+        server = mcp["serverName"]
+        return (
+            f"```text\nopencode plugin add 'github:{repo}#main::path:plugins/{name}/opencode'\n```\n\n"
+            f"then sign in: run `/mcps` in OpenCode and select `{server}`, or run `opencode mcp auth {server}`."
+        )
     return f"```text\nagy plugin install ./plugins/{name}/antigravity\n```\n\nfrom a checkout of `https://github.com/{repo}`."
 
 
-def common_files(plugin: dict, provider: str) -> dict[str, bytes]:
+def common_files(plugin: dict, mcp: dict, provider: str) -> dict[str, bytes]:
     """Files every provider folder carries: its README, and the license once there is one."""
     readme = (ROOT / "metaplugin" / "PLUGIN_README.md").read_text(encoding="utf-8")
-    files = {"README.md": readme.replace("{{INSTALL}}", install_lines(plugin, provider)).encode("utf-8")}
+    readme = readme.replace("{{INSTALL}}", install_lines(plugin, mcp, provider))
+    readme = readme.replace("{{CODE}}", RUNS_ONE_SCRIPT if provider == "opencode" else RUNS_NO_CODE)
+    files = {"README.md": readme.encode("utf-8")}
     license_file = ROOT / "LICENSE"
     if license_file.is_file():
         files["LICENSE"] = license_file.read_bytes()
@@ -263,7 +280,7 @@ def build_claude(plugin: dict, mcp: dict) -> dict[str, bytes]:
     manifest["skills"] = "./skills/"
     manifest["commands"] = "./commands/"
     files = {".claude-plugin/plugin.json": dump_json(manifest)}
-    files.update(common_files(plugin, "claude"))
+    files.update(common_files(plugin, mcp, "claude"))
     files.update(prefixed("skills", skill_files(plugin, "claude")))
     files.update(prefixed("commands", source_files(ROOT / "commands")))
     # Claude's directory takes the listing icon once, at first submission.
@@ -305,7 +322,7 @@ def build_codex(plugin: dict, mcp: dict) -> dict[str, bytes]:
         "logo": f"./{ui['logo']}" if ui.get("logo") else None,
     }
     files[".codex-plugin/plugin.json"] = dump_json(manifest)
-    files.update(common_files(plugin, "codex"))
+    files.update(common_files(plugin, mcp, "codex"))
     files.update(prefixed("skills", skill_files(plugin, "codex")))
     files.update(prefixed("assets", plugin_assets()))
     return files
@@ -317,7 +334,7 @@ def build_cursor(plugin: dict, mcp: dict) -> dict[str, bytes]:
     manifest["commands"] = "./commands/"
     manifest["rules"] = "./rules/"
     files = {".cursor-plugin/plugin.json": dump_json(manifest)}
-    files.update(common_files(plugin, "cursor"))
+    files.update(common_files(plugin, mcp, "cursor"))
     files.update(prefixed("skills", skill_files(plugin, "cursor")))
     files.update(prefixed("commands", source_files(ROOT / "commands")))
     files.update(render_rules("cursor"))
@@ -329,7 +346,7 @@ def build_copilot(plugin: dict, mcp: dict) -> dict[str, bytes]:
     manifest = without(manifest_base(plugin), "keywords")
     manifest["skills"] = "./skills/"
     files = {".github/plugin/plugin.json": dump_json(manifest)}
-    files.update(common_files(plugin, "copilot"))
+    files.update(common_files(plugin, mcp, "copilot"))
     files.update(prefixed("skills", skill_files(plugin, "copilot")))
     server = {"type": "http", "url": mcp["url"], "tools": ["*"]}
     files[".mcp.json"] = dump_json({"mcpServers": {mcp["serverName"]: server}})
@@ -342,11 +359,62 @@ def build_antigravity(plugin: dict, mcp: dict) -> dict[str, bytes]:
     manifest.update(manifest_base(plugin))
     manifest["logo"] = f"./{ui['logo']}" if ui.get("logo") else None
     files = {"plugin.json": dump_json(manifest)}
-    files.update(common_files(plugin, "antigravity"))
+    files.update(common_files(plugin, mcp, "antigravity"))
     files.update(prefixed("skills", skill_files(plugin, "antigravity")))
     files.update(render_rules("antigravity"))
     files.update(prefixed("assets", plugin_assets()))
     files["mcp_config.json"] = dump_json({"mcpServers": {mcp["serverName"]: {"serverUrl": mcp["url"]}}})
+    return files
+
+
+def build_opencode(plugin: dict, mcp: dict) -> dict[str, bytes]:
+    """A package for `opencode plugin add`. Its script reads manifest.json and registers
+    the MCP server, the skills and the commands, which OpenCode takes from no manifest."""
+    name = plugin["name"]
+    repo = plugin.get("repository")
+    package = {
+        "name": f"opencode-{name}",
+        "version": plugin["version"],
+        "description": plugin["description"],
+        "keywords": plugin["keywords"],
+        "homepage": plugin.get("homepage"),
+        "repository": (
+            {"type": "git", "url": f"git+https://github.com/{repo}.git", "directory": f"plugins/{name}/opencode"}
+            if repo
+            else None
+        ),
+        "license": plugin.get("license"),
+        "author": plugin["author"],
+        "type": "module",
+        "exports": {".": "./index.js"},
+        "files": ["index.js", "manifest.json", "skills", "commands"],
+        "dependencies": {"@opencode/plugin": "latest"},
+    }
+    skills = []
+    for folder in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
+        data, _ = parse_frontmatter((folder / "SKILL.md").read_text(encoding="utf-8"), f"skills/{folder.name}/SKILL.md")
+        skills.append({"id": folder.name, "description": data.get("description", "")})
+    commands = []
+    for path in sorted((ROOT / "commands").glob("*.md")):
+        data, _ = parse_frontmatter(path.read_text(encoding="utf-8"), f"commands/{path.name}")
+        # OpenCode has no namespace for a plugin's commands, so the plugin's name goes in front.
+        commands.append(
+            {"name": f"{name}-{path.stem}", "description": data.get("description", ""), "file": f"commands/{path.name}"}
+        )
+    manifest = {
+        "id": name,
+        "server": {"name": mcp["serverName"], "url": mcp["url"]},
+        "skills": skills,
+        "commands": commands,
+    }
+    files = {
+        "package.json": dump_json(package),
+        "manifest.json": dump_json(manifest),
+        "index.js": (ROOT / OPENCODE_SCRIPT).read_bytes(),
+    }
+    files.update(common_files(plugin, mcp, "opencode"))
+    files.update(prefixed("skills", skill_files(plugin, "opencode")))
+    files.update(prefixed("commands", source_files(ROOT / "commands")))
     return files
 
 
@@ -358,6 +426,7 @@ BUILDERS = {
     "cursor": build_cursor,
     "copilot": build_copilot,
     "antigravity": build_antigravity,
+    "opencode": build_opencode,
 }
 
 
@@ -507,8 +576,14 @@ def check_meta(plugin: dict, mcp: dict, tools: dict, report: Report) -> None:
             report.error(f"plugin.meta.json: interface.{key} points to a missing file: {asset}")
     if not (ROOT / "metaplugin" / "PLUGIN_README.md").is_file():
         report.error("metaplugin/PLUGIN_README.md is missing (it becomes README.md in every plugin folder)")
-    elif "{{INSTALL}}" not in (ROOT / "metaplugin" / "PLUGIN_README.md").read_text(encoding="utf-8"):
-        report.error("metaplugin/PLUGIN_README.md must contain {{INSTALL}} where the install lines go")
+    else:
+        readme = (ROOT / "metaplugin" / "PLUGIN_README.md").read_text(encoding="utf-8")
+        if "{{INSTALL}}" not in readme:
+            report.error("metaplugin/PLUGIN_README.md must contain {{INSTALL}} where the install lines go")
+        if "{{CODE}}" not in readme:
+            report.error("metaplugin/PLUGIN_README.md must contain {{CODE}} where it says what code the plugin runs")
+    if not (ROOT / OPENCODE_SCRIPT).is_file():
+        report.error(f"{OPENCODE_SCRIPT} is missing (it becomes index.js in the OpenCode plugin)")
     prompts = plugin.get("interface", {}).get("defaultPrompts", [])
     if len(prompts) > 3:
         report.warn("plugin.meta.json: only the first three defaultPrompts are used")

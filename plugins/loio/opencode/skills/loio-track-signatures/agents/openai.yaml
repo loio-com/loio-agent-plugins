@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loio: track signatures"
+  short_description: "See who signed, remind or cancel, and get the signed copy"
+  default_prompt: "Which of my Loio documents are still waiting for a signature?"

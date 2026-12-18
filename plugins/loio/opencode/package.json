@@ -1,0 +1,42 @@
+{
+  "name": "opencode-loio",
+  "version": "0.1.0",
+  "description": "Draft, edit and eSign contracts with Loio, contract management software for small businesses. Skills that teach an agent the Loio connector's workflows: agreements, PDF fields, signature requests and legal templates.",
+  "keywords": [
+    "loio",
+    "contracts",
+    "contract-management",
+    "esignature",
+    "e-signature",
+    "esign",
+    "legal",
+    "documents",
+    "pdf",
+    "templates",
+    "mcp"
+  ],
+  "homepage": "https://loio.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loio-com/loio-agent-plugins.git",
+    "directory": "plugins/loio/opencode"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Loio",
+    "url": "https://loio.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "manifest.json",
+    "skills",
+    "commands"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
